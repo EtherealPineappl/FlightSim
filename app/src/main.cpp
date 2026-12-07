@@ -3,9 +3,16 @@
 #include <iostream>
 #include <GLFW/glfw3.h>
 
+static void GLFWerror(int error_code, const char* description) {
+std::cerr << "GLFW Error 0x" << std::hex << error_code << std::dec
+	<< " | " << description << "\n";
+}
+
 int main() {
 	std::cout << "Core: " << core::version() << "\n";
 	std::cout << "Graphics: " << graphics::version() << "\n";
+
+	glfwSetErrorCallback(GLFWerror);
 
 	if (glfwInit() == GLFW_FALSE) {
 		std::cerr << "Couldn't initialize glfw\n";
@@ -13,8 +20,8 @@ int main() {
 	}
 
 	// OpenGL 4.6 so there are no deprecated APIs
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 9);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 9);
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 	glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, GLFW_TRUE); // For glDebugMessageCallback in the future
 

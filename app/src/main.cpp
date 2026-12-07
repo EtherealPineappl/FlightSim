@@ -12,7 +12,7 @@ int main() {
 		return 1;
 	}
 
-	// openGL 4.6 so there are no deprecated APIs
+	// OpenGL 4.6 so there are no deprecated APIs
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
@@ -35,6 +35,7 @@ int main() {
 	}
 	
 	glfwSwapInterval(1); // Wait for vsync before swap; limit CPU usage
+
 	while (!glfwWindowShouldClose(window)) {
 
 		glfwSwapBuffers(window);

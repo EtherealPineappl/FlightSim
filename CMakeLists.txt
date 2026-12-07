@@ -16,8 +16,8 @@ set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 
 FetchContent_MakeAvailable(glfw)
 
+add_subdirectory(external/glad)
 add_subdirectory(core)
 add_subdirectory(graphics)
 add_subdirectory(app)
 
-add_subdirectory(external/glad)

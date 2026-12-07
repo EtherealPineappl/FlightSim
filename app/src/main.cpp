@@ -3,9 +3,16 @@
 #include <iostream>
 #include <GLFW/glfw3.h>
 
+static void GLFWerror(int error_code, const char* description) {
+std::cerr << "GLFW Error 0x" << std::hex << error_code << std::dec
+	<< " | " << description << "\n";
+}
+
 int main() {
 	std::cout << "Core: " << core::version() << "\n";
 	std::cout << "Graphics: " << graphics::version() << "\n";
+
+	glfwSetErrorCallback(GLFWerror);
 
 	if (glfwInit() == GLFW_FALSE) {
 		std::cerr << "Couldn't initialize glfw\n";

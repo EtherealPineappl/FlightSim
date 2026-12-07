@@ -1,4 +1,4 @@
-add_executable(app src/main.cpp)
+add_executable(app src/main.cpp src/glfw_session.cpp)
 target_link_libraries(app PRIVATE core graphics glfw)
 
 if(MSVC)

@@ -40,14 +40,15 @@ int main() {
 		glfwTerminate();
 		return 1;
 	}
+
 	glfwSwapInterval(1); // Wait for vsync before swap; limit CPU usage
 
 	while (!glfwWindowShouldClose(window)) {
 		glfwSwapBuffers(window);
 		glfwPollEvents();
 	}
-	
-	//Cleanup; reverse order of creation
+
+	// Cleanup; reverse order of creation
 	glfwDestroyWindow(window);
 	glfwTerminate();
 	return 0;

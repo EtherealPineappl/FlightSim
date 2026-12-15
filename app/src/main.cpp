@@ -1,9 +1,11 @@
 #include <core/core.h>
 #include <graphics/graphics.h>
+#include "glfw_session.h"
+#include "window.h"
+
+#include <stdexcept>
 #include <iostream>
 #include <GLFW/glfw3.h>
-#include "glfw_session.h"
-#include <stdexcept>
 
 static void glfw_error_callback(int error_code, const char* description) {
 	std::cerr << "GLFW Error 0x" << std::hex << error_code << std::dec
@@ -11,7 +13,6 @@ static void glfw_error_callback(int error_code, const char* description) {
 }
 
 int main() {
-
 	try {
 		std::cout << "Core: " << core::version() << "\n";
 		std::cout << "Graphics: " << graphics::version() << "\n";
@@ -26,35 +27,27 @@ int main() {
 		glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 		glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, GLFW_TRUE); // For glDebugMessageCallback in the future
 
-		GLFWwindow* window = glfwCreateWindow(1280, 720, "FlightSim", nullptr, nullptr);
-		if (window == nullptr) {
-			std::cerr << "Window is null.\n";
-			return 1;
-		}
+		window glfw_window(1280, 720, "FlightSim");
 
-		glfwMakeContextCurrent(window);
+		glfwMakeContextCurrent(glfw_window.get());
 
 		if (!graphics::init(glfwGetProcAddress)) {
 			std::cerr << "Graphics init fail.\n";
-			glfwDestroyWindow(window);
 			return 1;
 		}
 
 		glfwSwapInterval(1); // Wait for vsync before swap; limit CPU usage
 
-		while (!glfwWindowShouldClose(window)) {
-			glfwSwapBuffers(window);
+		while (!glfwWindowShouldClose(glfw_window.get())) {
+			glfwSwapBuffers(glfw_window.get());
 			glfwPollEvents();
 		}
 
-		// Cleanup; reverse order of creation
-		glfwDestroyWindow(window);
 		return 0;
 	}
 	catch (const std::exception& e) {
 		std::cerr << e.what() << "\n";
 		return 1;
 	}
-	
 }
 

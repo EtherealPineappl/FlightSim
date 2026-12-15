@@ -1,6 +1,6 @@
 #include "glfw_session.h"
 #include <GLFW/glfw3.h>
-#include <iostream>
+#include <stdexcept>
 
 
 glfw_session::glfw_session() {

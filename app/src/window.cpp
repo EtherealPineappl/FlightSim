@@ -23,6 +23,6 @@ window& window::operator=(window&& other) noexcept {
 	return *this;
 }
 
-GLFWwindow* window::get() const{
+GLFWwindow* window::get() const {
 	return window_;
 }

@@ -2,7 +2,7 @@
 
 A small 6-degree-of-freedom flight simulator in modern C++ and OpenGL, built from scratch with a clean separation between physics, rendering and the application layer.
 
-> **Status: in active development.** Milestone M0 (repo, CMake build and module structure) is complete. Milestone M1 (rendering basics) is in progress See the [design doc](docs/design.md) for the full plan.
+> **Status: in active development.** Milestone M0 (repo, CMake build and module structure) is complete. Milestone M1 (rendering basics) is in progress. See the [design doc](docs/design.md) for the full plan.
 
 ## Goals for v1.0
 

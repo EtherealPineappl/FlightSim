@@ -1,13 +1,13 @@
 cmake_minimum_required(VERSION 3.28)
 project(FlightSimulation LANGUAGES CXX C)
 
-add_library(flightsim_warnings INTERFACE)
-target_compile_features(flightsim_warnings INTERFACE cxx_std_20)
+add_library(flightsim_options INTERFACE)
+target_compile_features(flightsim_options INTERFACE cxx_std_20)
 
 if(MSVC)
-    target_compile_options(flightsim_warnings INTERFACE /W4)
+    target_compile_options(flightsim_options INTERFACE /W4)
 else()
-    target_compile_options(flightsim_warnings INTERFACE -Wall -Wextra -Wpedantic)
+    target_compile_options(flightsim_options INTERFACE -Wall -Wextra -Wpedantic)
 endif()
 
 # Fetch Content for GLFW

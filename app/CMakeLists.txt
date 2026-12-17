@@ -4,4 +4,4 @@ add_executable(app
     src/window.h
     src/window.cpp)
 
-target_link_libraries(app PRIVATE core graphics glfw flightsim_warnings)
+target_link_libraries(app PRIVATE core graphics glfw flightsim_options)

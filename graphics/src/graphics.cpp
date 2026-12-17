@@ -9,4 +9,8 @@ namespace graphics {
 	bool init(GLLoader glLoader) {
 		return gladLoadGL(glLoader) != 0;
 	}
+
+	std::string_view gl_version(){
+		return reinterpret_cast<const char*>(glGetString(GL_VERSION));
+	}
 }

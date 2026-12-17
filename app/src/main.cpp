@@ -36,6 +36,8 @@ int main() {
 			return 1;
 		}
 
+		std::cout << "OpenGL Version: " << graphics::gl_version() << "\n";
+
 		glfwSwapInterval(1); // Wait for vsync before swap; limit CPU usage
 
 		while (!glfwWindowShouldClose(glfw_window.get())) {

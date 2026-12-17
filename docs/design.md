@@ -69,7 +69,7 @@ Done when:
 - [ ✓ ] `cmake --build` succeeds from a clean clone
 - [ ✓ ] Three targets: core, graphics, app
 - [ ✓ ] App opens a GLFW window and logs the OpenGL version
-- [ ] CI compiles on windows
+- [ ✓ ] CI compiles on windows
 
 ### M1 — Render Basics (Nov 30 · est. 5h)
 Done when:

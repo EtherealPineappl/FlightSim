@@ -7,8 +7,19 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }} 
     steps:
       - uses: actions/checkout@v4
+      - name: Install Linux dependencies (Linux only)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+          libgl-dev \
+          libwayland-dev libwayland-bin wayland-protocols libxkbcommon-dev \
+          libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev
       - run: cmake -S . -B build
-      - run: cmake --build build --config Release
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release

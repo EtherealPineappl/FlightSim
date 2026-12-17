@@ -10,7 +10,10 @@ namespace graphics {
 		return gladLoadGL(glLoader) != 0;
 	}
 
-	std::string_view gl_version(){
-		return reinterpret_cast<const char*>(glGetString(GL_VERSION));
+	std::string_view gl_version() {
+		const char* version = reinterpret_cast<const char*>(glGetString(GL_VERSION));
+
+		if (version != nullptr) return version;
+		return "unknown";
 	}
 }
